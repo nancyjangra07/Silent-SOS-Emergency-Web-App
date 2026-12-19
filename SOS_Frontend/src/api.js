@@ -1,7 +1,7 @@
 // All server access lives here. With no VITE_API_URL the app runs in demo
 // mode on localStorage, so the UI works before the backend exists.
 import { io } from "socket.io-client";
-const BASE = import.meta.env.VITE_API_URL || "";
+const BASE = (import.meta.env.VITE_API_URL || "").trim().replace(/\/+$/, "");
 export const MOCK = !BASE;
 
 const get = (k, d) => {
@@ -15,14 +15,21 @@ const set = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
 const req = async (path, method = "GET", body) => {
   const token = localStorage.getItem("token") || "";
-  const r = await fetch(BASE + path, {
-    method,
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-  });
+  let r;
+  try {
+    r = await fetch(BASE + path, {
+      method,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+    });
+  } catch {
+    throw new Error(
+      `Cannot reach backend (${BASE}). Verify VITE_API_URL, that the Render server is awake, and Render CLIENT_URL matches this site.`
+    );
+  }
   const text = await r.text();
   let data = null;
   try {
