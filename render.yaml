@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: silent-sos-backend
+    runtime: node
+    rootDir: SOS_Backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        value: https://your-frontend-url.vercel.app
+      - key: DB_PATH
+        value: ./data/silent-sos.db
+
+  - type: web
+    name: silent-sos-frontend
+    runtime: static
+    rootDir: SOS_Frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: https://silent-sos-backend.onrender.com
