@@ -4,6 +4,9 @@ A safety-focused web platform that enables users in unsafe or threatening situat
 
 > Built in alignment with the **Unified Mentor** project specification (referenced against personal safety workflows such as **bSafe**).
 
+- **Live Deployment:** https://silent-sos-emergency-web-app-fr83.netlify.app/
+- **Source Repository:** https://github.com/nancyjangra07/Silent-SOS-Emergency-Web-App
+
 ---
 
 ## Key Features
