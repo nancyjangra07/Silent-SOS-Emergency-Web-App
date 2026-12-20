@@ -47,6 +47,10 @@ export function createApp({
   app.use(cors(corsOptions));
   app.use(express.json({ limit: "2mb" }));
 
+  app.get("/", (_req, res) => {
+    res.json({ service: "Silent SOS Backend", status: "ok", health: "/api/health" });
+  });
+
   app.get("/api/health", (_req, res) => {
     res.json({ status: "ok", uptimeSec: Math.round(process.uptime()), timestamp: Date.now() });
   });
